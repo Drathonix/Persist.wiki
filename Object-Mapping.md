@@ -27,5 +27,21 @@ public class Person {
     }
 }
 ```
-
 When Mappified the WrappedObjectMap "{name=("Jim")[The person's name.], int_id=(0)[]}" will be returned.
+
+## What Can be Mappified?
+Persist supports mapping nearly any data in any structure and will go as far as it possibly can before giving up. Unsupported objects will by default be treated as raw=true and be written to the WrappedObjectMap without being further modified. Expect unusual behavior with unsupported objects.
+
+| Object Type           | Supported | Action                                                                |
+|-----------------------|-----------|-----------------------------------------------------------------------|
+| primitives            | ✅         | Stored Raw                                                            |
+| boxed primitives      | ✅         | Stored Raw                                                            |
+| Strings               | ✅         | Stored Raw                                                            |
+| Maps                  | ✅         | Converted into WrappedObjectMaps. All values will be mappified        |
+| Collections           | ✅         | Converted into WrappedObjectLists. All values will be mappified       |
+| Arrays                | ❌         | Stored Raw, may cause issues with file formats.                       |
+| Enums                 | ✅         | If @Save members are present, will mappify, otherwise will store raw. |
+| @Save Objects         | ✅         | Mappified.                                                            |
+| Classes (.class)      | ✅         | If @Save members are present, will mappify, otherwise will store raw. |
+| Stringifiable Objects | ✅         | Stored Raw, serialized by file writers. Deserialized by unmappify.    |
+| Everything Else       | ❌         | Stored Raw, may cause issues with file formats.                       |
