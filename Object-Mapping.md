@@ -28,4 +28,4 @@ public class Person {
 }
 ```
 
-When Mappified the WrappedObjectMap "{name=("Jim"), int_id=(0)}" will be returned.
+When Mappified the WrappedObjectMap "{name=("Jim")[The person's name.], int_id=(0)[]}" will be returned.
