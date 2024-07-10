@@ -8,3 +8,24 @@ Persist does not know what fields should be included in the map without the prog
 | value       | Sets the name of the key of the value when in a map. Uses the AnnotatedElements's name by default              |
 | description | Sets the description of the value. Used by file formats that support comments.                                 |
 | raw         | When true Objects containing @Save annotations will not be converted into a map and instead use the raw value. |
+
+### Brief example
+```java
+public class Person {
+    @Save(description="The person's name.")
+    public String name;
+    @Save("int_id")
+    public int id;
+
+    public Person(String name, int id){
+        this.id=id;
+        this.name=name;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Mappifier.DEFAULT.mappify(new Person("Jim",0)));
+    }
+}
+```
+
+When Mappified the following WrappedObjectMap will be returned: {name=("Jim"), int_id=(0)}
