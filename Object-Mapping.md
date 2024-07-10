@@ -47,9 +47,9 @@ Persist supports mapping nearly any data in any structure and will go as far as 
 | Everything Else       | ❌         | Stored Raw, may cause issues with file formats.                       |
 
 ## Dealing with Collections and Maps
-Persist allows saving Collections and Maps recursively, meaning that you could have an extremely complicated map structure and still be able to save such a structure. There is one problem though: Generics. In Java, generics do not persist into run time, devs have solved this problem with dark magic, reading class bytecode to figure out the generics of certain objects. This tends to be less efficient codewise and as such, Persist has chosen a different way of identifying generics: the @Typing annotation.
+Persist allows saving Collections and Maps recursively, meaning that you could have an extremely complicated map structure and still be able to save such a structure. There is one problem though: Generics. In Java, generics do not persist into run time, devs have solved this problem with dark magic, reading class bytecode to figure out the generics of certain objects. This tends to be less efficient codewise and as such, Persist has chosen a different way of identifying generics: the @Typing annotation. 
 
-Failing to annotate collection and map fields with @Typing will result in an error. @Typing is Forced!
+Failing to annotate collection and map fields with @Typing will result in an error, it is necessary for Persist to be able to properly encode and decode Collections and Maps. @Typing is Forced!
 
 @Typing is very simple, it takes a single Class array that represents the order of the generics. Here is an example from tester code.
 ```java
@@ -104,3 +104,48 @@ public class TestObject3 {
     }
 }
 ```
+
+## Saving Getters and Setters
+The @Save annotation can also be applied to Methods and comes with another annotation @Save.Setter to provide support for intercepting set and get operations. This can best be explained by first presenting you a class using these features.
+
+```java
+public class TestObject5 {
+    @Save
+    public int int0 = 0;
+    public int int1 = 1;
+
+    @Save.Setter("int0")
+    public void setInt0(int value) {
+        int0 = value;
+    }
+
+    @Save("int1")
+    public int getInt1(){
+        return int1;
+    }
+
+    @Save.Setter("int1")
+    public void setInt1(int value) {
+        int0 = value;
+    }
+}
+```
+As seen, this class has 2 Savable fields: int0 and int1. int0 is annotated with @Save directly, meaning that the field with act as a 'getter'. There is also a method annotated with @Save.Setter("int0") which will act as the field's setter method. In this circumstance, the field will be read via the reflective Field object and set via the reflective Method object. In this way you could intercept set operations.
+
+The Field int1 is not annotated with @Save, rather a getter method is annotated with @Save. In this instance, the getter method will replace the field as int1's getter.
+
+## Extension and Field overrides
+You may have a super class with @Save fields and a child class also containing @Save fields. In such a circumstance, the child will both have its parent and its own fields saved. Fields of the same name will be overshadowed by child classes.
+
+Consider this example
+```
+public class A {
+    @Save
+    public int i = 0;
+}
+public class B extends A{
+    @Save
+    public double i = 0.0D;
+}
+```
+In this instance, mappifying B will only save the double Field while mappifying A will save the int field. This mechanic also applies to methods, and notably Getter methods will override Getter fields of the same name even in the same class.
