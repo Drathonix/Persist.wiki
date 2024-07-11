@@ -47,7 +47,7 @@ Persist supports mapping nearly any data in any structure and will go as far as 
 | Everything Else       | ❌         | Stored Raw, may cause issues with file formats.                       |
 
 ## Dealing with Collections and Maps
-Persist allows saving Collections and Maps recursively, meaning that you could have an extremely complicated map structure and still be able to save such a structure. There is one problem though: Generics. In Java, generics do not persist into run time, devs have solved this problem with dark magic, reading class bytecode to figure out the generics of certain objects. This tends to be less efficient codewise and as such, Persist has chosen a different way of identifying generics: the @Typing annotation. 
+Persist allows saving Collections and Maps recursively, meaning that you could have an extremely complicated map structure and still be able to save such a structure. There are only two rules: the field must not be null, and must be annotated with @Typing.
 
 Failing to annotate collection and map fields with @Typing will result in an error, it is necessary for Persist to be able to properly encode and decode Collections and Maps. @Typing is Forced!
 
