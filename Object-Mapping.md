@@ -106,7 +106,7 @@ public class TestObject3 {
 ```
 
 ## Saving Getters and Setters
-The @Save annotation can also be applied to Methods and comes with another annotation @Save.Setter to provide support for intercepting set and get operations. This can best be explained by first presenting you a class using these features.
+The @Save annotation can also be applied to non-abstract Methods and comes with another annotation @Save.Setter to provide support for intercepting set and get operations. This can best be explained by first presenting you a class using these features.
 
 ```java
 public class TestObject5 {
@@ -149,3 +149,32 @@ public class B extends A{
 }
 ```
 In this instance, mappifying B will only save the double Field while mappifying A will save the int field. This mechanic also applies to methods, and notably Getter methods will override Getter fields of the same name even in the same class.
+
+## Abstraction
+Consider a situation where you have an interface that requires implementing a setter and getter for a value you typically want to save.
+```java
+public interface Rock {
+   @Save("size")
+   int getSize();
+   @Save.Setter("size")
+   void setSize(int size);
+}
+```
+You may think that by implementing Rock in some other class, Boulder, that these would be valid methods. Unfortunately, due to how method overriding works in java, they are not. The interface methods will be overridden by the methods in Boulder, meaning that unless the getSize and setSize methods in the child class also have the annotations, an error will occur when trying to mappify. You can solve this problem by instead using wrapper default methods.
+```java
+public interface Rock {
+   int getSize();
+   void setSize(int size);
+
+   @Save("size")
+   default int exposeSize(){
+      return getSize();
+   }
+   @Save.Setter("size")
+   default void consumeSize(int size){
+      setSize(size);
+   }
+
+}
+```
+When this is done, any class that implements Rock will allow the size attribute to be included in mappify. The same logic also applies to abstract methods in abstract classes, you must use wrapper methods to avoid issues.
