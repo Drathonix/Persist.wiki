@@ -1,4 +1,3 @@
-# Object Mapping
 Object Mapping is the process of converting a Java Object into a Map. Persist provides a simple way to automate this process using annotations.
 
 # Indicating what Fields Should be Included in a Map.
