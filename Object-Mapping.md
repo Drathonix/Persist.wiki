@@ -126,7 +126,7 @@ public class TestObject5 {
 
     @Save.Setter("int1")
     public void setInt1(int value) {
-        int0 = value;
+        int1 = value;
     }
 }
 ```
@@ -138,7 +138,7 @@ The Field int1 is not annotated with @Save, rather a getter method is annotated 
 You may have a super class with @Save fields and a child class also containing @Save fields. In such a circumstance, the child will both have its parent and its own fields saved. Fields of the same name will be overshadowed by child classes.
 
 Consider this example
-```
+```java
 public class A {
     @Save
     public int i = 0;
