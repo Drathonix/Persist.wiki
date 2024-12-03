@@ -2,6 +2,9 @@ Because most people just want to simply write something to a file, Persist provi
 
 # PersistShortcuts
 
+### init(Object)
+Init runs readFromFile(Object) and saveAsFile(Object). Requires a [@PersistentPath](https://github.com/Drathonix/Persist/wiki/PersistentPath) marked field.
+
 ### saveAsFile
 
 This method has 3 different forms.
