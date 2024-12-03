@@ -1,6 +1,6 @@
 # Generic Object Notation
 
-Formerly known as VSON, now known as GON. GON is a custom file format I personally developed that supports everything that JSON does while also supporting single and multiple line comments and uses ',' and '\n' as value deliminators and '=' and ':' as key-value separators. Here's some examples.
+Formerly known as VSON, now known as GON. Generic Object Notation is a file format that supports everything that JSON does while also supporting single and multiple line comments and uses ',' and '\n' as value deliminators and '=' and ':' as key-value separators. Here's some examples.
 
 The parser ignores preceding whitespace.
 
