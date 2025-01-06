@@ -5,7 +5,7 @@ Here's an example class
 ```java
 public class Example {
     @PersistentPath
-    public static final String path = "data/example.gon";
+    public static final String path = "data/example.json5";
     @Save
     public static int exampleVersion = 0;
     @Save(description = "The name of this project")
@@ -24,6 +24,6 @@ public class Example {
     }
 }
 ```
-If you run this compile and run this code, a rawtext file will generate at data/example.gon. You can edit the raw GON and rerun the code to see the effect of file modification.
+If you run this compile and run this code, a rawtext file will generate at data/example.json5. You can edit the raw JSON and rerun the code to see the effect of file modification.
 
 At this point, you should now know how to save basic fields to files. Be sure to check out [Object Mapping](https://github.com/Drathonix/Persist/wiki/Object-Mapping) for advanced information regarding the @Save annotation.
