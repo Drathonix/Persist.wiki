@@ -47,4 +47,4 @@ list = {
     }
 }
 ```
-In GON all maps are started with '[' and ended with ']'. Values are separated either by newlines or commas. Comments can exist within collections.
+In GON all collections are started with '[' and ended with ']'. Values are separated either by newlines or commas. Comments can exist within collections.
