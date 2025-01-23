@@ -177,3 +177,10 @@ public interface Rock {
 }
 ```
 When this is done, any class that implements Rock will allow the size attribute to be included in mappify. The same logic also applies to abstract methods in abstract classes, you must use wrapper methods to avoid issues.
+
+## Automation Annotations
+First of all, if you are looking to change the structure of a file after it has already been created, check out [data fixing](https://github.com/Drathonix/Persist/wiki/Data-Fixing)
+
+The following annotations merely apply simple changes when setting a value.
+
+1. @Range: when applied to numerical savable element this will clamp the value to the minimum and maximum provided when a set operation is called by the mappifier.
