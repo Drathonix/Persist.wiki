@@ -38,7 +38,7 @@ Persist supports mapping nearly any data in any structure and will go as far as 
 | Strings               | ✅         | Stored Raw                                                            |
 | Maps                  | ✅         | Converted into WrappedObjectMaps. All values will be mappified        |
 | Collections           | ✅         | Converted into WrappedObjectLists. All values will be mappified       |
-| Arrays                | ❌         | Stored Raw, may cause issues with file formats.                       |
+| Arrays                | ✅         | Converted into WrappedObjectLists. All values will be mappified       |
 | Enums                 | ✅         | If @Save members are present, will mappify, otherwise will store raw. |
 | @Save Objects         | ✅         | Mappified.                                                            |
 | Classes (.class)      | ✅         | If @Save members are present, will mappify, otherwise will store raw. |
