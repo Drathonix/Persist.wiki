@@ -20,7 +20,7 @@ public class Example {
              exampleVersion=2;
          }
          //Overwrites/writes the file
-         PersistShortcuts.saveToFile(Example.class)
+         PersistShortcuts.saveToFile(Example.class);
     }
 }
 ```
