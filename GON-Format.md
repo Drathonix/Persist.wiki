@@ -32,7 +32,7 @@ map = {
 In GON all maps are started with '{' and ended with '}'. Entries are separated either by newlines or commas. Comments can exist within maps.
 ### Collections
 ```
-list = {
+list = [
     1
     2
     3
@@ -45,6 +45,6 @@ list = {
     {
         ten=10
     }
-}
+]
 ```
 In GON all collections are started with '[' and ended with ']'. Values are separated either by newlines or commas. Comments can exist within collections.
